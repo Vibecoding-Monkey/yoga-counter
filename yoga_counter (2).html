@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N.S Yoga</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:       #C4788A;
+    --rose-light: #E8A8B8;
+    --rose-pale:  #FDF0F3;
+    --rose-soft:  #F5DDE4;
+    --mauve:      #9B7FA0;
+    --mauve-pale: #F0EBF5;
+    --sage:       #7A9E8A;
+    --sage-pale:  #EAF3EE;
+    --warm-white: #FDFBF8;
+    --white:      #FFFFFF;
+    --text:       #2D2028;
+    --text-mid:   #6B4D58;
+    --text-soft:  #A08090;
+    --divider:    rgba(196,120,138,0.12);
+    --shadow:     rgba(155,100,130,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 100% 0%,   rgba(196,120,138,0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 55% at 0%   100%,  rgba(155,127,160,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 35% 30% at 50%  50%,   rgba(122,158,138,0.05) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='100' cy='100' r='3' fill='none' stroke='rgba(196,120,138,0.06)' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='8' fill='none' stroke='rgba(196,120,138,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 520px; margin: 0 auto;
+    padding: 36px 22px 60px;
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    animation: fadeDown 0.9s ease both;
+  }
+  .header .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .header .lotus {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 6px;
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-5px) scale(1.06); }
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .header p {
+    font-size: 0.64rem;
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-top: 5px;
+  }
+
+  /* ── Counter (moved up, below header) ── */
+  .counter-display {
+    text-align: center;
+    width: 100%;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .progress-ring-wrap {
+    position: relative; width: 210px; height: 210px; margin: 0 auto 16px;
+  }
+  .ring-svg { transform: rotate(-90deg); width: 210px; height: 210px; }
+  .ring-bg  { fill: none; stroke: rgba(196,120,138,0.1); stroke-width: 6; }
+  .ring-rep { fill: none; stroke: var(--rose); stroke-width: 6; stroke-linecap: round;
+    transition: stroke-dashoffset 0.4s ease;
+    filter: drop-shadow(0 0 6px rgba(196,120,138,0.35));
+  }
+  .ring-set { fill: none; stroke: var(--mauve); stroke-width: 3; stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s ease;
+    filter: drop-shadow(0 0 4px rgba(155,127,160,0.3));
+  }
+  .ring-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .count-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5.5rem; font-weight: 300; line-height: 1;
+    color: var(--text); letter-spacing: -0.02em;
+  }
+  .count-num.pulse { animation: countPulse 0.35s ease; }
+  @keyframes countPulse {
+    0%  { transform: scale(1); }
+    40% { transform: scale(1.16); color: var(--rose); }
+    100%{ transform: scale(1); }
+  }
+  .count-label {
+    font-size: 0.56rem; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--text-soft); font-weight: 400; margin-top: 3px;
+  }
+
+  .set-indicator {
+    display: flex; gap: 7px; margin-top: 14px; justify-content: center; flex-wrap: wrap;
+  }
+  .set-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    border: 1.5px solid rgba(155,127,160,0.35); background: transparent;
+    transition: background 0.4s, border-color 0.4s, transform 0.3s;
+  }
+  .set-dot.done {
+    background: var(--mauve); border-color: var(--mauve);
+    box-shadow: 0 0 6px rgba(155,127,160,0.4); transform: scale(1.1);
+  }
+  .set-dot.active {
+    border-color: var(--rose); box-shadow: 0 0 5px rgba(196,120,138,0.4);
+    animation: dotPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes dotPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  .status-msg {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1rem; color: var(--text-soft); letter-spacing: 0.04em;
+    text-align: center; min-height: 26px; padding: 0 16px; margin-top: 6px;
+  }
+
+  /* rest overlay */
+  .rest-overlay { display: none; text-align: center; animation: fadeUp 0.5s ease; }
+  .rest-overlay.visible { display: block; }
+  .rest-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic;
+    color: var(--rose); letter-spacing: 0.06em;
+  }
+  .rest-count {
+    font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--text);
+  }
+
+  /* completion */
+  .completion { display: none; text-align: center; animation: fadeUp 0.6s ease; }
+  .completion.visible { display: block; }
+  .completion .big-lotus { font-size: 3.8rem; animation: floatUp 2s ease-in-out infinite; }
+  @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .completion h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300;
+    letter-spacing: 0.08em; color: var(--text); margin: 10px 0 5px;
+  }
+  .completion p {
+    font-size: 0.68rem; letter-spacing: 0.2em; color: var(--text-soft);
+    text-transform: uppercase; font-weight: 300;
+  }
+
+  /* ── Buttons (moved up, below counter) ── */
+  .btn-row {
+    display: flex; gap: 11px; width: 100%; justify-content: center;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .btn {
+    border: none; border-radius: 50px;
+    font-family: 'Inter', sans-serif; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.22s ease; font-size: 0.68rem;
+  }
+  .btn-start {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: #fff; padding: 14px 40px;
+    box-shadow: 0 4px 18px rgba(196,120,138,0.3); flex: 1; max-width: 190px;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 7px 24px rgba(196,120,138,0.4); }
+  .btn-start:active { transform: translateY(0); }
+  .btn-start:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-pause {
+    background: var(--sage-pale); border: 1.5px solid rgba(122,158,138,0.3);
+    color: var(--sage); padding: 14px 24px;
+  }
+  .btn-pause:hover { background: rgba(122,158,138,0.15); }
+  .btn-reset {
+    background: var(--mauve-pale); border: 1.5px solid rgba(155,127,160,0.25);
+    color: var(--mauve); padding: 14px 24px;
+  }
+  .btn-reset:hover { background: rgba(155,127,160,0.15); }
+
+  /* ── Settings Card (below buttons) ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    border-radius: 20px; padding: 24px 26px; width: 100%;
+    box-shadow: 0 3px 20px var(--shadow), 0 1px 4px rgba(0,0,0,0.03);
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .controls-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 11px; width: 100%;
+  }
+  .control-group { display: flex; flex-direction: column; gap: 5px; }
+  .control-group label {
+    font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-mid);
+  }
+  .control-group .sub-label {
+    font-size: 0.5rem; color: var(--text-soft); letter-spacing: 0.1em; margin-top: -3px;
+  }
+  .spin-control {
+    display: flex; align-items: center;
+    background: var(--rose-pale); border: 1px solid rgba(196,120,138,0.18);
+    border-radius: 9px; overflow: hidden; height: 40px;
+  }
+  .spin-btn {
+    background: none; border: none; color: var(--rose);
+    width: 28px; font-size: 1.1rem; cursor: pointer; height: 100%;
+    transition: background 0.15s, color 0.15s; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-weight: 500;
+  }
+  .spin-btn:hover { background: rgba(196,120,138,0.15); color: var(--text); }
+  .spin-btn:active { background: rgba(196,120,138,0.25); }
+  .spin-value {
+    flex: 1; text-align: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 300;
+    color: var(--text); user-select: none; min-width: 0;
+  }
+  .rest-spin { background: var(--mauve-pale); border-color: rgba(155,127,160,0.2); }
+  .rest-spin .spin-value { font-size: 0.98rem; }
+  .rest-spin .spin-btn { color: var(--mauve); }
+  .rest-spin .spin-btn:hover { background: rgba(155,127,160,0.15); }
+
+  /* Voice */
+  .voice-row { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+  .voice-row label {
+    font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-mid);
+  }
+  select {
+    background: var(--white); border: 1px solid rgba(196,120,138,0.18);
+    border-radius: 9px; color: var(--text);
+    font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 300;
+    padding: 9px 13px; width: 100%; cursor: pointer;
+    outline: none; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C4788A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px;
+  }
+  select option { background: #fff; color: var(--text); }
+  select:focus { border-color: var(--rose); }
+
+  /* Greetings */
+  .greetings-section {
+    margin-top: 18px; border-top: 1px solid var(--divider);
+    padding-top: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .greetings-header { display: flex; align-items: baseline; gap: 9px; margin-bottom: 2px; }
+  .greetings-title {
+    font-size: 0.58rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-mid);
+  }
+  .greetings-hint { font-size: 0.52rem; font-style: italic; color: var(--text-soft); }
+  .greeting-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .greeting-event {
+    font-size: 0.56rem; font-weight: 400; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-soft); min-width: 74px; flex-shrink: 0;
+  }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    background: var(--rose-pale); border: 1px solid rgba(196,120,138,0.18);
+    border-radius: 20px; padding: 4px 11px;
+    font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-style: italic;
+    color: var(--text-mid); cursor: pointer; transition: all 0.18s; user-select: none;
+  }
+  .chip:hover { border-color: var(--rose); color: var(--text); background: rgba(196,120,138,0.1); }
+  .chip.selected {
+    background: var(--rose); border-color: var(--rose); color: #fff;
+    box-shadow: 0 2px 8px rgba(196,120,138,0.3);
+  }
+  .chip.none-chip.selected {
+    background: var(--mauve-pale); border-color: var(--mauve); color: var(--mauve);
+  }
+
+  .breath-guide {
+    font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: rgba(160,128,144,0.4); text-align: center; font-weight: 300;
+    animation: breatheText 5s ease-in-out infinite;
+  }
+  @keyframes breatheText { 0%,100%{opacity:0.4} 50%{opacity:0.75} }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(16px)}  to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="brand">N.S Yoga</span>
+    <span class="lotus">🪷</span>
+    <h1>Yoga Counter</h1>
+    <p>Breathe · Move · Repeat</p>
+  </div>
+
+  <!-- Counter Display -->
+  <div class="counter-display" id="counterDisplay">
+    <div class="progress-ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 220 220">
+        <circle class="ring-bg" cx="110" cy="110" r="95"/>
+        <circle class="ring-set" cx="110" cy="110" r="80" id="ringSet"
+          stroke-dasharray="502.65" stroke-dashoffset="502.65"/>
+        <circle class="ring-rep" cx="110" cy="110" r="95" id="ringRep"
+          stroke-dasharray="596.90" stroke-dashoffset="596.90"/>
+      </svg>
+      <div class="ring-center">
+        <div class="count-num" id="countNum">—</div>
+        <div class="count-label" id="countLabel">ready</div>
+      </div>
+    </div>
+
+    <div class="set-indicator" id="setIndicator"></div>
+
+    <div class="rest-overlay" id="restOverlay">
+      <div class="rest-text">Rest &amp; breathe</div>
+      <div class="rest-count" id="restCount"></div>
+    </div>
+
+    <div class="completion" id="completion">
+      <div class="big-lotus">🪷</div>
+      <h2>Well done</h2>
+      <p>Your practice is complete</p>
+    </div>
+
+    <div class="status-msg" id="statusMsg">Configure your practice below</div>
+  </div>
+
+  <p class="breath-guide" id="breathGuide">inhale · exhale · find your centre</p>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="btn btn-pause" id="btnPause" onclick="pauseResume()" style="display:none">Pause</button>
+    <button class="btn btn-start" id="btnStart" onclick="startSession()">Begin</button>
+    <button class="btn btn-reset" id="btnReset" onclick="resetSession()" style="display:none">Reset</button>
+  </div>
+
+  <!-- Settings Card -->
+  <div class="card" id="settingsCard">
+    <div class="controls-grid">
+      <div class="control-group">
+        <label>Reps</label>
+        <span class="sub-label">per set</span>
+        <div class="spin-control">
+          <button class="spin-btn" onclick="adjust('reps',-1)">−</button>
+          <span class="spin-value" id="repsVal">10</span>
+          <button class="spin-btn" onclick="adjust('reps',1)">+</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Sets</label>
+        <span class="sub-label">total</span>
+        <div class="spin-control">
+          <button class="spin-btn" onclick="adjust('sets',-1)">−</button>
+          <span class="spin-value" id="setsVal">3</span>
+          <button class="spin-btn" onclick="adjust('sets',1)">+</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Pace</label>
+        <span class="sub-label">seconds</span>
+        <div class="spin-control">
+          <button class="spin-btn" onclick="adjust('interval',-1)">−</button>
+          <span class="spin-value" id="intervalVal">3</span>
+          <button class="spin-btn" onclick="adjust('interval',1)">+</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Rest</label>
+        <span class="sub-label">between sets</span>
+        <div class="spin-control rest-spin">
+          <button class="spin-btn" onclick="adjust('rest',-5)">−</button>
+          <span class="spin-value" id="restVal">15</span>
+          <button class="spin-btn" onclick="adjust('rest',5)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="voice-row" style="margin-top:18px;">
+      <label>Voice</label>
+      <select id="voiceSelect"><option>Loading voices…</option></select>
+    </div>
+
+    <!-- Greetings -->
+    <div class="greetings-section">
+      <div class="greetings-header">
+        <span class="greetings-title">Spoken Cues</span>
+        <span class="greetings-hint">tap to change</span>
+      </div>
+      <div class="greeting-row">
+        <span class="greeting-event">Set complete</span>
+        <div class="chip-group" id="chips-setComplete"></div>
+      </div>
+      <div class="greeting-row">
+        <span class="greeting-event">Get ready</span>
+        <div class="chip-group" id="chips-getReady"></div>
+      </div>
+      <div class="greeting-row">
+        <span class="greeting-event">Begin set</span>
+        <div class="chip-group" id="chips-begin"></div>
+      </div>
+      <div class="greeting-row">
+        <span class="greeting-event">Finished</span>
+        <div class="chip-group" id="chips-finish"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── State ──────────────────────────────────────
+let settings = { reps: 10, sets: 3, interval: 3, rest: 15 };
+let limits   = { reps: { min:1, max:50 }, sets: { min:1, max:20 }, interval: { min:1, max:10 }, rest: { min:5, max:120 } };
+let state = { running: false, paused: false, currentRep: 0, currentSet: 0, restMode: false };
+let timer = null;
+let voices = [];
+
+// ── Greetings ──────────────────────────────────
+const GREETINGS = {
+  setComplete: {
+    options: ['Set complete. Rest now.', 'Great set. Rest.', 'Well done. Take a rest.', 'Rest now.', '—'],
+    selected: 0
+  },
+  getReady:    {
+    options: ['Get ready', 'Almost time', 'Prepare yourself', 'Coming up', '—'],
+    selected: 0
+  },
+  begin:       {
+    options: ['Begin', 'Start', "Let's go", 'Now', '—'],
+    selected: 0
+  },
+  finish:      {
+    options: ['Well done. Your practice is complete. Namaste.', 'Practice complete. Namaste.', 'Beautiful. You are done.', 'Namaste.', '—'],
+    selected: 0
+  }
+};
+
+function buildChips() {
+  Object.entries(GREETINGS).forEach(([key, data]) => {
+    const wrap = document.getElementById('chips-' + key);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    data.options.forEach((opt, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip' + (i === data.selected ? ' selected' : '') + (opt === '—' ? ' none-chip' : '');
+      chip.textContent = opt === '—' ? 'silence' : opt;
+      chip.title = opt === '—' ? 'No spoken cue' : opt;
+      chip.onclick = () => {
+        data.selected = i;
+        wrap.querySelectorAll('.chip').forEach((c,ci) => {
+          c.className = 'chip' + (ci === i ? ' selected' : '') + (data.options[ci] === '—' ? ' none-chip' : '');
+        });
+      };
+      wrap.appendChild(chip);
+    });
+  });
+}
+
+function getCue(key) {
+  const d = GREETINGS[key];
+  const val = d.options[d.selected];
+  return val === '—' ? null : val;
+}
+
+buildChips();
+
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  const sel = document.getElementById('voiceSelect');
+  sel.innerHTML = '';
+  if (!voices.length) {
+    sel.innerHTML = '<option>No voices available</option>';
+    return;
+  }
+  // Prefer calm/female/english voices
+  const priority = ['Samantha','Karen','Moira','Fiona','Tessa','Victoria','Veena','Allison','Ava','Susan','Helena','Joanna','Salli','Amy','Emma','Olivia','Aria'];
+  const en = voices.filter(v => v.lang.startsWith('en'));
+  const sorted = [...en].sort((a,b) => {
+    const ai = priority.findIndex(n => a.name.includes(n));
+    const bi = priority.findIndex(n => b.name.includes(n));
+    if (ai === -1 && bi === -1) return 0;
+    if (ai === -1) return 1;
+    if (bi === -1) return -1;
+    return ai - bi;
+  });
+  const toShow = sorted.length ? sorted : voices;
+  toShow.forEach((v,i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name + (v.localService ? '' : ' ·');
+    opt.dataset.idx = voices.indexOf(v);
+    sel.appendChild(opt);
+  });
+}
+
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function getSelectedVoice() {
+  const sel = document.getElementById('voiceSelect');
+  const opt = sel.options[sel.selectedIndex];
+  if (!opt) return null;
+  return voices[parseInt(opt.dataset.idx)] || null;
+}
+
+function speak(text, rate = 0.82, pitch = 0.95) {
+  speechSynthesis.cancel();
+  const fire = () => {
+    const utt = new SpeechSynthesisUtterance(text);
+    const v = getSelectedVoice();
+    if (v) utt.voice = v;
+    utt.rate   = rate;
+    utt.pitch  = pitch;
+    utt.volume = 1;
+    speechSynthesis.speak(utt);
+  };
+  // Small delay after cancel lets the engine flush before the new utterance
+  setTimeout(fire, 60);
+}
+
+// ── Controls ───────────────────────────────────
+function adjust(key, delta) {
+  const lim = limits[key];
+  settings[key] = Math.min(lim.max, Math.max(lim.min, settings[key] + delta));
+  const el = document.getElementById(key + 'Val');
+  el.textContent = key === 'rest' ? settings[key] + 's' : settings[key];
+  if (key === 'sets') buildSetDots();
+}
+
+// ── UI helpers ─────────────────────────────────
+const REP_CIRC  = 2 * Math.PI * 95;   // ≈596.90
+const SET_CIRC  = 2 * Math.PI * 80;   // ≈502.65
+
+function updateRings(repFrac, setFrac) {
+  document.getElementById('ringRep').style.strokeDashoffset = REP_CIRC * (1 - repFrac);
+  document.getElementById('ringSet').style.strokeDashoffset = SET_CIRC * (1 - setFrac);
+}
+
+function buildSetDots() {
+  const wrap = document.getElementById('setIndicator');
+  wrap.innerHTML = '';
+  for (let i = 0; i < settings.sets; i++) {
+    const d = document.createElement('div');
+    d.className = 'set-dot';
+    d.id = 'dot-' + i;
+    wrap.appendChild(d);
+  }
+}
+
+function updateDots(currentSet) {
+  for (let i = 0; i < settings.sets; i++) {
+    const d = document.getElementById('dot-' + i);
+    if (!d) continue;
+    d.className = 'set-dot';
+    if (i < currentSet) d.classList.add('done');
+    else if (i === currentSet) d.classList.add('active');
+  }
+}
+
+function setCountNum(val) {
+  const el = document.getElementById('countNum');
+  el.textContent = val;
+  el.classList.remove('pulse');
+  void el.offsetWidth;
+  el.classList.add('pulse');
+}
+
+function setStatus(msg) {
+  document.getElementById('statusMsg').textContent = msg;
+}
+
+function showCompletion(show) {
+  document.getElementById('completion').classList.toggle('visible', show);
+  document.getElementById('counterDisplay').style.opacity = show ? 1 : 1;
+}
+
+function showRest(show, sec = '') {
+  document.getElementById('restOverlay').classList.toggle('visible', show);
+  document.getElementById('restCount').textContent = sec;
+  document.getElementById('countNum').style.opacity = show ? 0 : 1;
+}
+
+// ── Session logic ──────────────────────────────
+function buildSetDots() {
+  const wrap = document.getElementById('setIndicator');
+  wrap.innerHTML = '';
+  for (let i = 0; i < settings.sets; i++) {
+    const d = document.createElement('div');
+    d.className = 'set-dot';
+    d.id = 'dot-' + i;
+    wrap.appendChild(d);
+  }
+}
+buildSetDots();
+document.getElementById('restVal').textContent = settings.rest + 's';
+
+// Pre-warm the speech synthesis engine so first counts aren't swallowed
+function prewarmSpeech() {
+  const utt = new SpeechSynthesisUtterance('');
+  utt.volume = 0;
+  speechSynthesis.speak(utt);
+}
+// Fire prewarm as soon as voices are ready
+if (speechSynthesis.getVoices().length) {
+  prewarmSpeech();
+} else {
+  speechSynthesis.addEventListener('voiceschanged', prewarmSpeech, { once: true });
+}
+
+function startSession() {
+  if (state.running) return;
+  document.getElementById('completion').classList.remove('visible');
+  document.getElementById('restOverlay').classList.remove('visible');
+  document.getElementById('countNum').style.opacity = 1;
+
+  buildSetDots();
+  state = { running: true, paused: false, currentRep: 0, currentSet: 0, restMode: false };
+
+  document.getElementById('btnStart').style.display = 'none';
+  document.getElementById('btnPause').style.display = '';
+  document.getElementById('btnReset').style.display = '';
+  document.getElementById('settingsCard').style.opacity = '0.45';
+  document.getElementById('breathGuide').style.display = 'none';
+
+  document.getElementById('countLabel').textContent = 'set 1 of ' + settings.sets;
+  updateDots(0);
+  updateRings(0, 0);
+
+  // Give speech engine 1.2s to be fully ready before first count
+  setTimeout(() => runRep(), 1200);
+}
+
+function runRep() {
+  if (!state.running || state.paused) return;
+  state.currentRep++;
+  const repFrac = state.currentRep / settings.reps;
+  const setFrac = state.currentSet / settings.sets;
+
+  document.getElementById('countLabel').textContent =
+    'rep · set ' + (state.currentSet + 1) + ' of ' + settings.sets;
+
+  setCountNum(state.currentRep);
+  updateRings(repFrac, setFrac);
+
+  speak('' + state.currentRep, 0.82, 0.92);
+
+  if (state.currentRep < settings.reps) {
+    timer = setTimeout(runRep, settings.interval * 1000);
+  } else {
+    // End of set
+    state.currentSet++;
+    updateRings(1, state.currentSet / settings.sets);
+    updateDots(state.currentSet);
+
+    if (state.currentSet >= settings.sets) {
+      finishSession();
+    } else {
+      beginRest();
+    }
+  }
+}
+
+function beginRest() {
+  state.restMode = true;
+  const REST_SECS = settings.rest;
+  showRest(true, REST_SECS);
+  const cueSet = getCue('setComplete');
+  if (cueSet) speak(cueSet, 0.78, 0.88);
+  document.getElementById('countLabel').textContent =
+    'rest · set ' + (state.currentSet + 1) + ' coming';
+
+  let remaining = REST_SECS;
+  const tick = () => {
+    if (!state.running || state.paused) return;
+    remaining--;
+    if (remaining > 0) {
+      document.getElementById('restCount').textContent = remaining;
+      if (remaining === 3) { const cueR = getCue('getReady'); if (cueR) speak(cueR, 0.8, 0.9); }
+      timer = setTimeout(tick, 1000);
+    } else {
+      showRest(false);
+      state.restMode = false;
+      state.currentRep = 0;
+      updateDots(state.currentSet);
+      const cueB = getCue('begin'); if (cueB) speak(cueB, 0.8, 0.92);
+      timer = setTimeout(runRep, 900);
+    }
+  };
+  timer = setTimeout(tick, 1000);
+}
+
+function finishSession() {
+  state.running = false;
+  clearTimeout(timer);
+  document.getElementById('countNum').style.opacity = 0;
+  showCompletion(true);
+  setStatus('Practice complete · Namaste 🙏');
+  const cueF = getCue('finish'); if (cueF) speak(cueF, 0.75, 0.88);
+  document.getElementById('btnPause').style.display = 'none';
+  document.getElementById('btnStart').style.display = '';
+  document.getElementById('btnStart').textContent = 'Begin Again';
+  document.getElementById('settingsCard').style.opacity = '1';
+  document.getElementById('breathGuide').style.display = '';
+}
+
+function pauseResume() {
+  if (!state.running) return;
+  state.paused = !state.paused;
+  const btn = document.getElementById('btnPause');
+  if (state.paused) {
+    clearTimeout(timer);
+    btn.textContent = 'Resume';
+    setStatus('Paused · Take a breath');
+    speechSynthesis.cancel();
+  } else {
+    btn.textContent = 'Pause';
+    setStatus('');
+    if (state.restMode) {
+      const rc = parseInt(document.getElementById('restCount').textContent) || 1;
+      // restart rest from where we left
+      speak('Resuming', 0.8, 0.9);
+      timer = setTimeout(() => {
+        let remaining = rc;
+        const tick = () => {
+          if (!state.running || state.paused) return;
+          remaining--;
+          document.getElementById('restCount').textContent = remaining > 0 ? remaining : '';
+          if (remaining > 0) { timer = setTimeout(tick, 1000); }
+          else {
+            showRest(false); state.restMode = false; state.currentRep = 0;
+            updateDots(state.currentSet);
+            const cueB2 = getCue('begin'); if (cueB2) speak(cueB2, 0.8, 0.92);
+            timer = setTimeout(runRep, 900);
+          }
+        };
+        timer = setTimeout(tick, 1000);
+      }, 600);
+    } else {
+      speak('' + state.currentRep, 0.82, 0.92);
+      timer = setTimeout(runRep, settings.interval * 1000);
+    }
+  }
+}
+
+function resetSession() {
+  clearTimeout(timer);
+  speechSynthesis.cancel();
+  state = { running: false, paused: false, currentRep: 0, currentSet: 0, restMode: false };
+  document.getElementById('countNum').textContent = '—';
+  document.getElementById('countNum').style.opacity = 1;
+  document.getElementById('countLabel').textContent = 'ready';
+  document.getElementById('restOverlay').classList.remove('visible');
+  document.getElementById('completion').classList.remove('visible');
+  updateRings(0, 0);
+  buildSetDots();
+  setStatus('Configure your practice above');
+  document.getElementById('btnStart').style.display = '';
+  document.getElementById('btnStart').textContent = 'Begin';
+  document.getElementById('btnPause').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'none';
+  document.getElementById('settingsCard').style.opacity = '1';
+  document.getElementById('breathGuide').style.display = '';
+}
+</script>
+</body>
+</html>
